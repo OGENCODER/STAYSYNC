@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from sqlalchemy import URL
 
-load_dotenv()
+load_dotenv(os.getenv("ENV_FILE", ".env"), override=True)
 
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY")
