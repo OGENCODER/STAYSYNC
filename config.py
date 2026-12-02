@@ -5,7 +5,7 @@ from sqlalchemy import URL
 load_dotenv()
 
 class Config:
-    SECRET_KEY = os.getenv("SECRET_KEY", "development-key")
+    SECRET_KEY = os.getenv("SECRET_KEY")
 
     SQLALCHEMY_DATABASE_URI = URL.create(
         drivername="mysql+pymysql",
