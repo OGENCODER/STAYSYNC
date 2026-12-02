@@ -98,9 +98,9 @@ The SQL file contains the database structure and initial project data.
 Create a `.env` file in the project root directory:
 
 ```env
-SECRET_KEY=staysync-development-secret-key
-DB_USER=root
-DB_PASSWORD=tilentos
+SECRET_KEY=your-secret-key
+DB_USER=your-database-user
+DB_PASSWORD=your-database-password
 DB_HOST=localhost
 DB_PORT=3306
 DB_NAME=staysync
