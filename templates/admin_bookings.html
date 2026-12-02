@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Management - StaySync</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #174C43;
+            --primary-hover: #103B34;
+            --gold: #D6A96C;
+            --background: #F8F5EF;
+            --text: #343B38;
+            --muted: #7B8580;
+            --border: #E9E2D6;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: var(--primary);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand:hover {
+            color: var(--gold);
+        }
+
+        .btn-logout {
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .btn-logout:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .page-title {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .booking-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header-custom {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            background: white;
+        }
+
+        .card-header-custom h5 {
+            color: var(--primary);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: var(--primary);
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 15px;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            font-size: 13px;
+            vertical-align: middle;
+            border-color: var(--border);
+        }
+
+        .table tbody tr:hover {
+            background: #FBF9F5;
+        }
+
+        .booking-id {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .customer-name {
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .room-info {
+            color: var(--muted);
+            min-width: 130px;
+        }
+
+        .booking-date {
+            white-space: nowrap;
+            color: var(--text);
+        }
+
+        .guest-count {
+            text-align: center;
+        }
+
+        .amount {
+            color: var(--primary);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #FFF1CF;
+            color: #926500;
+        }
+
+        .status-confirmed {
+            background: #DDF1E5;
+            color: #246B43;
+        }
+
+        .status-cancelled {
+            background: #FBE2E2;
+            color: #A73535;
+        }
+
+        .status-completed {
+            background: #E8ECEA;
+            color: #59635E;
+        }
+
+        .btn-complete {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .btn-complete:hover {
+            background: var(--primary-hover);
+            color: white;
+        }
+
+        .empty-state {
+            padding: 45px 20px !important;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 35px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .btn-back {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 9px 17px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back:hover {
+            background: var(--primary-hover);
+            color: white;
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 24px;
+            }
+
+            .card-header-custom {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark px-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-decoration-none" href="{{ url_for('admin_dashboard') }}">
+                <i class="bi bi-building me-2"></i>
+                StaySync Admin
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="btn btn-logout btn-sm px-3">
+                <i class="bi bi-box-arrow-right me-1"></i>
+                Logout
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h2 class="page-title">Booking Management</h2>
+            <p class="page-subtitle mb-0">
+                View and manage all customer bookings.
+            </p>
+        </div>
+
+        <div class="booking-card shadow-sm">
+
+            <div class="card-header-custom">
+                <h5>
+                    <i class="bi bi-calendar-check me-2"></i>
+                    All Reservations
+                </h5>
+                <p class="page-subtitle mb-0 mt-1">
+                    Booking information and reservation status.
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Room</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Guests</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td class="booking-id">
+                                #{{ booking.booking_id }}
+                            </td>
+
+                            <td class="customer-name">
+                                <i class="bi bi-person-circle me-1"></i>
+                                {{ booking.customer.full_name }}
+                            </td>
+
+                            <td class="room-info">
+                                <div class="fw-semibold text-dark">
+                                    {{ booking.room.room_number }}
+                                </div>
+                                <small>{{ booking.room.room_type }}</small>
+                            </td>
+
+                            <td class="booking-date">
+                                <i class="bi bi-calendar-event me-1"></i>
+                                {{ booking.check_in.strftime('%d-%m-%Y') }}
+                            </td>
+
+                            <td class="booking-date">
+                                <i class="bi bi-calendar-check me-1"></i>
+                                {{ booking.check_out.strftime('%d-%m-%Y') }}
+                            </td>
+
+                            <td class="guest-count">
+                                <i class="bi bi-people me-1"></i>
+                                {{ booking.guests }}
+                            </td>
+
+                            <td class="amount">
+                                Rp {{ "{:,.0f}".format(booking.total_amount|float) }}
+                            </td>
+
+                            <td>
+                                {% if booking.status == "pending" %}
+                                <span class="status-badge status-pending">
+                                    Pending
+                                </span>
+                                {% elif booking.status == "confirmed" %}
+                                <span class="status-badge status-confirmed">
+                                    Confirmed
+                                </span>
+                                {% elif booking.status == "cancelled" %}
+                                <span class="status-badge status-cancelled">
+                                    Cancelled
+                                </span>
+                                {% else %}
+                                <span class="status-badge status-completed">
+                                    Completed
+                                </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if booking.status == "confirmed" %}
+                                <form method="POST"
+                                    action="{{ url_for('complete_booking', booking_id=booking.booking_id) }}"
+                                    onsubmit="return confirm('Mark this booking as completed?');">
+
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                    <button type="submit" class="btn-complete">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Complete
+                                    </button>
+                                </form>
+                                {% else %}
+                                <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="9" class="text-center empty-state">
+                                <i class="bi bi-calendar-x"></i>
+                                <strong>No bookings found.</strong>
+                                <div class="small mt-1">
+                                    Customer reservations will appear here.
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="p-3 border-top" style="border-color: var(--border) !important;">
+                <a href="{{ url_for('admin_dashboard') }}" class="btn-back">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+
+        <p class="page-subtitle text-center mt-4">
+            StaySync Hotel Booking and Management System
+        </p>
+
+    </div>
+
+</body>
+
+</html>

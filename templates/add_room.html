@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Room - StaySync</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #174C43;
+            --primary-hover: #103B34;
+            --gold: #D6A96C;
+            --background: #F8F5EF;
+            --text: #343B38;
+            --muted: #7B8580;
+            --border: #E9E2D6;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: var(--primary);
+            padding: 16px 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 23px;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand:hover {
+            color: var(--gold);
+        }
+
+        .page-heading {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: var(--primary);
+            color: white;
+            padding: 22px 27px;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .form-header h4 {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .form-body {
+            padding: 28px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(23, 76, 67, 0.12);
+        }
+
+        .form-text {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .btn-save {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        .btn-save:hover {
+            background: var(--primary-hover);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 10px 20px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-cancel:hover {
+            background: var(--background);
+            color: var(--primary-hover);
+        }
+
+        .form-note {
+            background: #FBF7EF;
+            border-left: 3px solid var(--gold);
+            padding: 12px 15px;
+            border-radius: 5px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 576px) {
+            .form-body {
+                padding: 20px;
+            }
+
+            .form-header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark px-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-decoration-none" href="{{ url_for('admin_dashboard') }}">
+                <i class="bi bi-building me-2"></i>
+                StaySync Admin
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <div class="text-center mb-4">
+            <h2 class="page-heading">Add New Room</h2>
+            <p class="page-subtitle">
+                Enter the room information to add a new room to StaySync.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+
+                <div class="form-card shadow-sm">
+
+                    <div class="form-header">
+                        <h4>
+                            <i class="bi bi-plus-circle me-2"></i>
+                            Room Information
+                        </h4>
+                        <p>Complete the form below with the required room details.</p>
+                    </div>
+
+                    <div class="form-body">
+
+                        <form method="POST">
+
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <h5 class="section-title">
+                                <i class="bi bi-door-open me-2"></i>
+                                Basic Information
+                            </h5>
+
+                            <div class="mb-3">
+                                <label class="form-label">Room Number</label>
+                                <input type="text" name="room_number" class="form-control" placeholder="Example: 101"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Room Type</label>
+                                <input type="text" name="room_type" class="form-control"
+                                    placeholder="Example: Deluxe Room" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Description</label>
+                                <textarea name="description" class="form-control" rows="3"
+                                    placeholder="Enter room description and facilities..."></textarea>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5 class="section-title">
+                                <i class="bi bi-gear me-2"></i>
+                                Room Details
+                            </h5>
+
+                            <div class="mb-3">
+                                <label class="form-label">Price Per Night (Rp)</label>
+                                <input type="number" name="price_per_night" class="form-control" min="1"
+                                    max="9999999999.99" step="0.01" placeholder="Example: 500000" required>
+                                <div class="form-text">
+                                    Enter the room price per night in Indonesian Rupiah.
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Capacity (Guests)</label>
+                                <input type="number" name="capacity" class="form-control" min="1"
+                                    placeholder="Example: 2" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Room Status</label>
+                                <select name="status" class="form-select" required>
+                                    <option value="available">Available</option>
+                                    <option value="maintenance">Maintenance</option>
+                                </select>
+                                <div class="form-text">
+                                    Maintenance rooms will not be displayed to customers.
+                                </div>
+                            </div>
+
+                            <div class="form-note mb-4">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Please review the room information before saving.
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="submit" class="btn-save">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    Save Room
+                                </button>
+
+                                <a href="{{ url_for('admin_rooms') }}" class="btn-cancel">
+                                    <i class="bi bi-x-circle me-2"></i>
+                                    Cancel
+                                </a>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+                <p class="page-subtitle text-center mt-4">
+                    StaySync Hotel Booking and Management System
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector("form").addEventListener("submit", function (event) {
+            const priceInput = document.querySelector('[name="price_per_night"]');
+            const price = Number(priceInput.value);
+            const maxPrice = 9999999999.99;
+
+            if (price > maxPrice) {
+                event.preventDefault();
+                alert("Room price exceeds the maximum allowed amount. Please enter a lower value.");
+                priceInput.focus();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
